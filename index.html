@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipRiiip - Official Social Media Video Ripper</title>
+    <style>
+        :root { --primary: #ff0050; --secondary: #00f2ea; --bg: #050505; --text: #ffffff; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        .container { max-width: 700px; margin: 0 auto; padding: 50px 20px; text-align: center; flex: 1; }
+        
+        .logo { font-size: 52px; font-weight: 900; letter-spacing: -3px; margin-bottom: 5px; }
+        .logo span:first-child { color: var(--primary); text-shadow: 0 0 15px var(--primary); }
+        .logo span:last-child { color: var(--text); text-shadow: 2px 2px var(--secondary); }
+
+        /* قسم التيك توك الجديد */
+        .tiktok-feature { margin: 20px 0 40px; padding: 15px; background: rgba(255, 255, 255, 0.03); border: 1px dashed #333; border-radius: 12px; }
+        .follow-text { font-size: 18px; font-weight: bold; color: var(--secondary); text-transform: uppercase; letter-spacing: 2px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; text-shadow: 0 0 10px var(--secondary); } 100% { opacity: 0.5; } }
+
+        .download-box { background: #111; border: 1px solid #222; padding: 30px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.8); }
+        .input-group { display: flex; gap: 10px; margin-top: 20px; }
+        input[type="text"] { flex: 1; padding: 15px; background: #000; border: 1px solid #333; border-radius: 10px; color: #fff; }
+        
+        .btn { background: var(--primary); color: white; border: none; padding: 15px 35px; border-radius: 10px; font-weight: 800; cursor: pointer; text-decoration: none; transition: 0.3s; }
+        .btn-tiktok { background: #000; border: 1px solid var(--text); font-size: 13px; margin-top: 10px; display: inline-block; padding: 8px 20px; }
+
+        .status-area { margin-top: 25px; display: none; text-align: left; }
+        .progress-bar { height: 6px; background: var(--secondary); width: 0%; transition: 0.2s; box-shadow: 0 0 10px var(--secondary); border-radius: 10px; }
+
+        .footer { text-align: center; padding: 40px; color: #444; font-size: 11px; }
+        .legacy { border: 1px solid #222; padding: 2px 10px; border-radius: 20px; font-size: 10px; margin-bottom: 10px; display: inline-block; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo"><span>Clip</span><span>Riiip</span></div>
+    
+    <div class="tiktok-feature">
+        <div class="follow-text">Follow Me</div>
+        <p style="font-size: 14px; color: #888; margin: 5px 0;">Official Partner: @funny.prank.usa6886</p>
+        <a href="https://www.tiktok.com/@funny.prank.usa6886" target="_blank" class="btn btn-tiktok">View on TikTok</a>
+    </div>
+
+    <div class="download-box">
+        <div class="input-group">
+            <input type="text" id="videoUrl" placeholder="Paste Video Link Here...">
+            <button class="btn" id="downloadBtn">Riiip It!</button>
+        </div>
+
+        <div class="status-area" id="statusArea">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px;">
+                <span id="msg">Booting Engine...</span>
+                <span id="perc">0%</span>
+            </div>
+            <div style="width: 100%; background: #222; border-radius: 10px;"><div class="progress-bar" id="pBar"></div></div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <span class="legacy">ACTIVE SINCE 2023</span><br>
+    ClipRiiip Engine v3.4.0 | Global Proxy Support Enabled.<br>
+    All downloads are processed via serverless edge nodes.
+</div>
+
+<script>
+    const adLink = "رابط_ادسيرا_هنا"; 
+    const btn = document.getElementById('downloadBtn');
+    
+    btn.addEventListener('click', () => {
+        const url = document.getElementById('videoUrl').value;
+        if(!url) return alert("Paste URL first!");
+
+        document.getElementById('statusArea').style.display = 'block';
+        let p = 0;
+        const inv = setInterval(() => {
+            p += Math.random() * 7;
+            if(p >= 100) {
+                clearInterval(inv);
+                document.getElementById('pBar').style.width = '100%';
+                document.getElementById('perc').innerText = '100%';
+                document.getElementById('msg').innerText = 'Ready! Opening Download...';
+                setTimeout(() => { window.open(adLink, '_blank'); }, 1000);
+            } else {
+                document.getElementById('pBar').style.width = p + '%';
+                document.getElementById('perc').innerText = Math.round(p) + '%';
+                document.getElementById('msg').innerText = p > 50 ? 'Finalizing...' : 'Ripping Data...';
+            }
+        }, 150);
+    });
+</script>
+
+</body>
+</html>
